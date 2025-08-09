@@ -8,7 +8,7 @@ jobs:
           - "1.23"
           - "1.24"
     name: Build
-    runs-on: ubuntu-latest
+    runs-on: puzl-ubuntu-latest
     steps:
       - name: Set up Go
         uses: actions/setup-go@f111f3307d8850f501ac008e886eec1fd1932a34 # v5

@@ -2,12 +2,12 @@ name: Nightly release
 on:
   schedule:
     - cron: "10 0 * * *"
-  workflow_dispatch:
+  workflow_dispatch: null
 
 jobs:
   release:
     name: Release
-    runs-on: ubuntu-latest
+    runs-on: puzl-ubuntu-latest
     steps:
       - name: Set up Go
         uses: actions/setup-go@f111f3307d8850f501ac008e886eec1fd1932a34 # v5
@@ -42,7 +42,8 @@ jobs:
           fi
 
       - name: Run GoReleaser
-        uses: goreleaser/goreleaser-action@90a3faa9d0182683851fbfa97ca1a2cb983bfca3 # v6
+        uses: 
+          goreleaser/goreleaser-action@90a3faa9d0182683851fbfa97ca1a2cb983bfca3     # v6
         with:
           version: latest
           args: release --clean
